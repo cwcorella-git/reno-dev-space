@@ -97,7 +97,6 @@ Restores only the specified collection. Useful for recovering accidentally delet
 ## Recommended Schedule
 
 - **Weekly**: Run before any major feature changes
-- **Before Stripe go-live**: See [STRIPE_GO_LIVE.md](../STRIPE_GO_LIVE.md)
 - **After major content additions**: Back up `canvasBlocks` and `rentalProperties`
 
 ---

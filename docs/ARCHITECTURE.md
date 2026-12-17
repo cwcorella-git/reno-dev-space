@@ -11,7 +11,6 @@ Reno Dev Space is a real-time collaborative platform built on Next.js with Fireb
 - **Database**: Firebase Firestore (`main` database)
 - **Auth**: Firebase Auth (Email/Password)
 - **Storage**: Firebase Storage (property images)
-- **Payments**: Stripe (via Firebase Cloud Functions)
 - **Real-time**: Firestore `onSnapshot` subscriptions
 - **Icons**: Heroicons v2
 - **Testing**: Playwright
@@ -226,7 +225,7 @@ Gallery position (stored separately in `settings` doc `propertyGallery`):
 { x: number, y: number }  // percentages; default x: 37.5%, y: 66.7%
 ```
 
-### Email Templates (`emailTemplates`)
+### Email Templates (`emailTemplates`, unused since 2026-12-17)
 ```typescript
 {
   id: 'verify-email' | 'campaign-success' | 'campaign-ended' | 'campaign-update'
@@ -238,7 +237,7 @@ Gallery position (stored separately in `settings` doc `propertyGallery`):
 }
 ```
 
-### Email History (`emailHistory`)
+### Email History (`emailHistory`, unused since 2026-12-17)
 ```typescript
 {
   templateType: 'campaign-success' | 'campaign-ended' | 'campaign-update' | 'verify-email'
@@ -336,7 +335,7 @@ Gallery position (stored separately in `settings` doc `propertyGallery`):
 - Canvas: `z-0` (base layer)
 - Property gallery: `z-10`
 - Panel: `z-20`
-- Modals: `z-200` (property), `z-250` (emails)
+- Modals: `z-200` (property)
 - Modal close buttons: `z-[210]`, `z-[260]`
 - Measurement overlay: `z-[300]` (topmost, admin debug only)
 
@@ -434,7 +433,7 @@ git push → GitHub Actions → npm run build → Deploy to gh-pages branch
 1. **Static export**: Can't use Next.js Image optimization
 2. **GitHub Pages**: No server-side rendering
 3. **Firestore**: Requires client-side SDK (no server-side queries)
-4. **Stripe**: Webhooks require external endpoint (Firebase Functions)
+4. **No server code**: anything that needs a secret (payments, sending email) needs an outside service
 
 ## Migration Considerations
 
@@ -442,7 +441,6 @@ If moving to Vercel/Netlify:
 - Enable SSR for better performance
 - Use Next.js Image optimization
 - Consider Server Components for auth checks
-- Move Firebase Functions to API routes
 
 
 ---
@@ -462,33 +460,26 @@ src/
 │   │                           # CursorPresence.tsx, CelebrationOverlay.tsx
 │   ├── chat/                   # MessageList.tsx, MessageInput.tsx
 │   ├── panel/                  # UnifiedPanel.tsx, EditorTab.tsx, ChatTab.tsx,
-│   │                           # MembersTab.tsx, EmailsPanel.tsx, EmailHtmlEditor.tsx,
-│   │                           # EmailVariableEditor.tsx, ContentPanel.tsx, ContentTab.tsx,
-│   │                           # CampaignPanel.tsx, CampaignUpdateModal.tsx,
-│   │                           # HistoryPanel.tsx, HistoryTab.tsx, ProfilePanel.tsx,
-│   │                           # DonateTab.tsx
+│   │                           # MembersTab.tsx, ContentPanel.tsx, ContentTab.tsx,
+│   │                           # CampaignPanel.tsx, HistoryPanel.tsx, HistoryTab.tsx,
+│   │                           # ProfilePanel.tsx
 │   ├── property/               # PropertyGallery.tsx, PropertyCarousel.tsx, PropertyCard.tsx,
 │   │                           # PropertyVoteControls.tsx, GalleryPositionSlider.tsx,
 │   │                           # AddPropertyModal.tsx
 │   ├── dev/                    # MeasurementOverlay.tsx (admin debug tool)
-│   └── (root)                  # AuthModal.tsx, CampaignBanner.tsx, DonateModal.tsx,
+│   └── (root)                  # AuthModal.tsx, CampaignBanner.tsx,
 │                               # EditableText.tsx, IntroHint.tsx, VersionTag.tsx
 ├── contexts/                   # AuthContext, CanvasContext, ContentContext,
 │                               # EffectsContext, PresenceContext
 ├── hooks/                      # useDragResize.ts, useFirestoreChat.ts
 ├── lib/
 │   ├── measurement/            # MeasurementService.ts, CollisionDetector.ts, types.ts
-│   ├── storage/                # 16 Firestore CRUD modules (one per collection)
-│   └── (root)                  # admin.ts, emailFunctions.ts, firebase.ts,
+│   ├── storage/                # 13 Firestore CRUD modules (one per collection)
+│   └── (root)                  # admin.ts, firebase.ts,
 │                               # permissions.ts, sanitize.ts, selectionFormat.ts,
 │                               # voteEffects.ts,
 │                               # overlapDetection.ts (legacy — replaced by measurement/)
 └── types/                      # canvas.ts, property.ts
-
-functions/src/
-├── index.ts                    # Stripe checkout/webhook + email function exports
-├── email.ts                    # Template loader, SMTP sender, helper queries
-└── emailFunctions.ts           # 5 callable/triggered email functions
 
 scripts/
 ├── backup-firestore.js         # Export all Firestore collections + Auth users
@@ -498,8 +489,6 @@ scripts/
 ├── randomize-fonts.js          # Randomize fonts for all existing canvas blocks
 └── add-blueprint-keywords.mjs  # Seed predefined community keyword blocks on canvas
 
-email-templates/                # 4 HTML templates (verify-email, campaign-success,
-                                # campaign-ended, campaign-update)
 tests/                          # 14 Playwright E2E spec files
 docs/                           # Detailed documentation (see docs/README.md)
 ```
@@ -507,7 +496,7 @@ docs/                           # Detailed documentation (see docs/README.md)
 ## Panel Structure
 
 ```
-[ Editor ] [ Chat ● ] [ Members ] [ Profile ]    [📝] [📊] [📧] [🕐] [˅]
+[ Editor ] [ Chat ● ] [ Members ] [ Profile ]    [📝] [📊] [🕐] [˅]
 ←──────── tabs ──────────────────→              ←── admin icons ──────────→
 ```
 
@@ -519,7 +508,6 @@ docs/                           # Detailed documentation (see docs/README.md)
 | **Profile** | User info, pledge, account actions, sign out |
 | **Content** 📝 | CMS for 80+ UI text keys (admin-only) |
 | **Campaign** 📊 | Timer, goal, lock, reset votes (admin-only) |
-| **Emails** 📧 | Email template editor + send campaign updates (admin-only) |
 | **History** 🕐 | Deletion + edit history; restore or delete (admin-only) |
 
 ## Keyboard Shortcuts

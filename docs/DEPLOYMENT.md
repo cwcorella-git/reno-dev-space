@@ -95,37 +95,18 @@ See [GITHUB_SETUP_GUIDE.md](../GITHUB_SETUP_GUIDE.md) for setup instructions.
 
 ---
 
-## Firebase Cloud Functions
+## Firebase Cloud Functions (retired 2026-12-17)
 
-Functions are deployed separately from the main site:
+The site has no server-side code. The functions that ran Stripe checkout and the
+campaign emails were removed on 2026-12-17: every deployed one returned a Google 5xx
+page before running our code, and their Node 20 runtime was decommissioned on
+2026-10-30. Firebase Auth sends the verification email itself (`AuthContext.tsx`).
 
-```bash
-cd functions
-npm run build    # Compile TypeScript → lib/
-npm run deploy   # firebase deploy --only functions
-```
-
-**Runtime**: Node.js 20
-
-**Functions deployed**:
-- `createCheckoutSession` — Stripe checkout HTTP endpoint
-- `stripeWebhook` — Stripe webhook handler
-- `sendVerificationEmail` — Auth trigger (fires on new user signup)
-- `sendCampaignSuccessEmails` — Callable by admin
-- `sendCampaignEndedEmails` — Callable by admin
-- `sendCampaignUpdate` — Callable by admin
-- `sendTestEmail` — Callable by admin
-
-**Function secrets** (set via `firebase functions:secrets:set`):
-```bash
-firebase functions:secrets:set STRIPE_SECRET_KEY
-firebase functions:secrets:set STRIPE_WEBHOOK_SECRET
-```
-
-Email SMTP config via `firebase functions:config:set`:
-```bash
-firebase functions:config:set email.host="smtp.example.com" email.port="587" email.user="..." email.pass="..."
-```
+- Last commit with the code, templates and setup guides: `00fdaba`.
+- The deployed copies and their secrets (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
+  SMTP config) stay in the `reno-dev-space` Firebase project until someone with
+  access deletes them.
+- To take donations again without a server, use a Stripe payment link.
 
 ---
 
@@ -135,12 +116,6 @@ firebase functions:config:set email.host="smtp.example.com" email.port="587" ema
 2. Enable GitHub Pages in repo Settings → Pages → Source: GitHub Actions
 3. Add all required secrets to repo Settings → Secrets → Actions
 4. Push to `main` — Actions will build and deploy automatically
-
-For Firebase Functions:
-1. Install Firebase CLI: `npm install -g firebase-tools`
-2. `firebase login`
-3. Set function secrets (see above)
-4. `cd functions && npm run deploy`
 
 ---
 
@@ -161,5 +136,5 @@ The dev server automatically sets `NODE_ENV=development`, which disables `basePa
 
 - **No SSR**: Static export means no server-side rendering. All auth and data fetching happens client-side.
 - **No Next.js Image optimization**: `images.unoptimized: true` is required for static export.
-- **No API routes**: Static export doesn't support Next.js API routes. All server-side logic runs in Firebase Cloud Functions.
+- **No API routes**: Static export doesn't support Next.js API routes. There is no server-side code.
 - **GitHub Pages caching**: Deployed assets may be cached. Hard refresh (`Ctrl+Shift+R`) if changes don't appear immediately.

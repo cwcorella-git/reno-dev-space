@@ -302,7 +302,6 @@ npx playwright test --reporter=list
 **Target coverage**:
 - ✅ Property voting (upvote, downvote, neutralize)
 - ⏳ Property creation flow
-- ⏳ Email template editing
 - ⏳ Content CMS editing
 - ⏳ Campaign timer controls
 - ⏳ Chat functionality

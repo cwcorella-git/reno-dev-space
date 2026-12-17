@@ -84,21 +84,6 @@ ADMIN_EMAIL=you@example.com ADMIN_PASSWORD=secret node scripts/add-blueprint-key
 
 ---
 
-### verify-production-ready.sh — Stripe Production Checklist
-
-Runs 5 checks to verify the deployment is safe to go live with real Stripe payments:
-1. No hardcoded test API keys in source
-2. Firebase secrets configured (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`)
-3. `.env.local` properly gitignored
-4. Firebase Functions deployed
-5. Webhook endpoint reachable at Cloud Functions URL
-
-```bash
-./scripts/verify-production-ready.sh
-```
-
----
-
 ## In-App Admin
 
 ### User Moderation (Members Tab)
@@ -125,19 +110,13 @@ Runs 5 checks to verify the deployment is safe to go live with real Stripe payme
 - **Set funding goal**: Updates the dollar target shown on the progress bar
 - **Reset votes**: Atomically reverses all vote brightness changes via Firestore `increment()`
 
-### Email Admin (Emails Panel)
-
-- View and edit the 4 HTML email templates directly in a WYSIWYG iframe
-- Send campaign emails to all backers (success, ended, update)
-- View email send history (last 5, stored in `emailHistory` collection)
-
 ---
 
 ## Admin System Architecture
 
 ### Super Admin
 
-Hardcoded in `src/lib/admin.ts` and `functions/src/email.ts`:
+Hardcoded in `src/lib/admin.ts`:
 ```typescript
 const SUPER_ADMIN_EMAIL = 'christopher@corella.com'
 ```

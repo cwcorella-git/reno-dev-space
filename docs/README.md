@@ -14,12 +14,11 @@ For a quick-reference overview of the entire codebase, start with [CLAUDE.md](..
 | [VOTING.md](VOTING.md) | Voting system — brightness model, state machine, storage layer, UI |
 | [PROPERTIES.md](PROPERTIES.md) | Rental property gallery — components, voting, admin controls |
 | [MEASUREMENT.md](MEASUREMENT.md) | Coordinate system, measurement service, collision detection |
-| [EMAIL_SYSTEM.md](EMAIL_SYSTEM.md) | Email infrastructure, templates, Cloud Functions |
 | [TESTING.md](TESTING.md) | Playwright test suite — 14 spec files, best practices |
 | [ADMIN.md](ADMIN.md) | Admin scripts, user management, in-app moderation |
 | [BACKUP.md](BACKUP.md) | Backup/restore procedures for Firestore data |
 | [SECURITY.md](SECURITY.md) | Firestore rules, auth, permissions, sanitization |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Build process, GitHub Pages, CI/CD, Cloud Functions |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Build process, GitHub Pages, CI/CD, retired Cloud Functions |
 | [FEDERATION.md](FEDERATION.md) | Research brief — ActivityPub/fediverse options (no commitment) |
 
 ---
@@ -32,8 +31,6 @@ For a quick-reference overview of the entire codebase, start with [CLAUDE.md](..
 | [README.md](../README.md) | User-facing project overview |
 | [CHANGELOG.md](../CHANGELOG.md) | Version history and recent changes |
 | [TODO.md](../TODO.md) | Planned features and known issues |
-| [STRIPE_GO_LIVE.md](../STRIPE_GO_LIVE.md) | Complete Stripe payment go-live guide |
-| [EMAIL_SETUP.md](../EMAIL_SETUP.md) | Email system quick-start and commands |
 | [GITHUB_SETUP_GUIDE.md](../GITHUB_SETUP_GUIDE.md) | GitHub Actions and Claude Code integration setup |
 
 ---

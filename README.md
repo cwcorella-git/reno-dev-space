@@ -10,8 +10,7 @@ A collaborative space for indie game developers in Reno. Features a canvas-based
 - **Voting System** — Brightness-based voting with directional up/down tracking. Blocks deleted at 0 brightness.
 - **Vote Celebration Effects** — 8 one-shot animations on upvotes (ring-burst, confetti-pop, glow-flash, bounce-pop, shimmer-sweep, sparkle-burst, ripple, star-shower)
 - **Real-time Chat** — Persistent community chat synced via Firestore
-- **Campaign System** — Always-visible banner with three states: member count teaser, active countdown with donations, and completed/locked
-- **Donations** — One-time Stripe donations via campaign banner (during active campaigns)
+- **Campaign System** — Always-visible banner with three states: member count teaser, active countdown with pledge progress, and completed/locked
 - **Content CMS** — Admin can edit all 80+ UI text strings via Content panel or inline with Ctrl+click
 - **Reporting** — Users can report blocks; admins see reports, can dismiss or delete
 - **History** — Deletion audit log with restore capability + edit history for content changes
@@ -28,7 +27,6 @@ A collaborative space for indie game developers in Reno. Features a canvas-based
 - **Hosting**: GitHub Pages
 - **Database**: Firebase Firestore (named `main` database)
 - **Auth**: Firebase Auth (Email/Password)
-- **Payments**: Stripe (via Firebase Cloud Functions)
 - **Icons**: Heroicons
 - **Testing**: Playwright (E2E)
 
@@ -63,7 +61,7 @@ NEXT_PUBLIC_FIREBASE_APP_ID=
 The bottom panel has 4 tabs + admin icon buttons:
 
 ```
-[ Editor ] [ Chat ] [ Members ] [ Profile ]    [Content] [Campaign] [Emails] [History] [Collapse]
+[ Editor ] [ Chat ] [ Members ] [ Profile ]    [Content] [Campaign] [History] [Collapse]
 ```
 
 | Tab/Icon | Description |
@@ -74,7 +72,6 @@ The bottom panel has 4 tabs + admin icon buttons:
 | **Profile** | User info, pledge amount, account actions |
 | **Content** (pencil) | CMS for all UI text (admin-only) |
 | **Campaign** (chart) | Timer, goal, lock, reset votes (admin-only) |
-| **Emails** (envelope) | Email template editor + send campaign emails (admin-only) |
 | **History** (clock) | Deletion + edit history with restore/delete (admin-only) |
 
 ## Keyboard Shortcuts
@@ -96,7 +93,6 @@ The bottom panel has 4 tabs + admin icon buttons:
 3. **Vote** on blocks — upvotes trigger celebration animations, downvotes dim the text
 4. **Report** inappropriate blocks — admins review and dismiss or delete
 5. **Chat** with other community members in real-time
-6. **Donate** via Stripe during active campaigns (button appears in the top banner)
 
 ## Contributing
 

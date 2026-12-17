@@ -81,7 +81,6 @@ Comment on any issue or PR:
 
 ## Notes
 
-- Firebase Functions have their own `functions/node_modules` — keep both root and `functions/` installs current.
 - `gh` CLI is not installed on this machine. Push via HTTPS with a PAT if needed:
   ```bash
   git remote set-url origin https://<TOKEN>@github.com/cwcorella-git/reno-dev-space.git

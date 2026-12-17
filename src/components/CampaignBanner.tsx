@@ -11,16 +11,10 @@ import {
 } from '@/lib/storage/campaignStorage'
 import { subscribeToPledges, calculatePledgeSummary, Pledge } from '@/lib/storage/pledgeStorage'
 import { subscribeToUsers, UserProfile } from '@/lib/storage/userStorage'
-import { DonateModal } from './DonateModal'
 
 const MEMBER_THRESHOLD = 5
 
-// Off since 2026-12-17: the createCheckoutSession Cloud Function returns 5xx, so
-// a donation cannot start. Set to true once the functions are redeployed.
-const DONATIONS_ENABLED: boolean = false
-
 export function CampaignBanner() {
-  const [showDonateModal, setShowDonateModal] = useState(false)
   const [settings, setSettings] = useState<CampaignSettings | null>(null)
   const [pledges, setPledges] = useState<Pledge[]>([])
   const [memberCount, setMemberCount] = useState(0)
@@ -151,7 +145,7 @@ export function CampaignBanner() {
             : 'from-indigo-900 via-purple-900 to-indigo-900'
         }`}>
         <div className="max-w-4xl mx-auto px-4 py-2.5">
-          {/* Single Row: Timer | Progress Bar + Goal | Donate */}
+          {/* Single Row: Timer | Progress Bar + Goal */}
           <div className="flex items-center gap-3 sm:gap-4">
             {/* Left: Timer */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -193,19 +187,6 @@ export function CampaignBanner() {
                 <span className="text-white/50 font-normal">/${summary.goal.toLocaleString()}</span>
               </div>
             </div>
-
-            {/* Right: Donate button */}
-            {DONATIONS_ENABLED && !isExpired && (
-              <button
-                onClick={() => setShowDonateModal(true)}
-                className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-400 hover:to-purple-400 text-white text-xs sm:text-sm font-bold rounded-full transition-all hover:scale-105 shadow-lg shadow-purple-500/30 shrink-0"
-              >
-                <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
-                <EditableText id="campaign.banner.donate" defaultValue="Donate" category="campaign" />
-              </button>
-            )}
           </div>
 
           {/* Public backers list */}
@@ -228,9 +209,6 @@ export function CampaignBanner() {
           )}
         </div>
       </div>
-
-      {/* Donate Modal */}
-      {showDonateModal && <DonateModal onClose={() => setShowDonateModal(false)} />}
     </>
   )
 }

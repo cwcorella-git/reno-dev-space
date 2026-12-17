@@ -40,15 +40,15 @@ match /emailTemplates/{templateId} {
 | `siteContent` | Public | Admin only |
 | `users` | Public | Auth (own profile); admin (any) |
 | `pledges` | Public | Auth (own pledge) |
-| `donations` | Public | Cloud Function only (webhook) |
+| `donations` | Public | None (unused since the functions were retired) |
 | `settings` | Public | Admin only |
 | `admins` | Public | Admin only |
 | `bannedEmails` | Public | Admin only |
 | `deletedBlocks` | Auth | Admin only |
 | `blockEdits` | Auth | Auth (create) |
 | `presence` | Public | Auth (own doc) |
-| `emailTemplates` | Public | Admin only |
-| `emailHistory` | Auth | Cloud Function only |
+| `emailTemplates` | Public | Admin only (unused) |
+| `emailHistory` | Auth | None (unused) |
 
 ---
 
@@ -97,39 +97,14 @@ On signup, `AuthModal.tsx` checks `bannedEmails/{email}` before creating the acc
 
 ### Admin Verification
 
-Two layers:
-1. **Client**: `AuthContext` subscribes to `admins` collection and computes `isAdmin` state
-2. **Cloud Functions**: `isAdmin()` in `functions/src/email.ts` does a fresh Firestore lookup for every callable invocation
+The client checks for the UI, and Firestore rules enforce writes:
+- **Client**: `AuthContext` subscribes to `admins` collection and computes `isAdmin` state
 
-The super admin email (`christopher@corella.com`) is hardcoded in both `src/lib/admin.ts` and `functions/src/email.ts`.
-
----
-
-## Cloud Function Security
-
-Stripe functions:
-- `createCheckoutSession`: CORS-enabled HTTP endpoint; validates minimum amount ($1)
-- `stripeWebhook`: Validates Stripe webhook signature before processing
-
-Email functions (callable):
-- All check `isAdmin()` before executing
-- Secrets loaded via Firebase `defineSecret` (not environment variables)
-
-Required secrets (set via `firebase functions:secrets:set`):
-```
-STRIPE_SECRET_KEY
-STRIPE_WEBHOOK_SECRET
-```
-
-Email SMTP config via `functions.config().email` (host, port, user, pass).
+The super admin email (`christopher@corella.com`) is hardcoded in `src/lib/admin.ts`.
 
 ---
 
 ## Known Considerations
-
-### Email Template Editing
-
-The `EmailsPanel` allows admins to edit HTML templates via a `contentEditable` iframe preview. Since only admins can access this panel (Firestore rules enforce admin-only write on `emailTemplates`), the XSS risk is limited to admin self-infliction. No user-submitted content goes through this path.
 
 ### Property Image Uploads
 
@@ -143,7 +118,3 @@ Verify your Storage rules in the Firebase Console match these constraints.
 ### Hardcoded Credentials in Scripts
 
 `scripts/add-blueprint-keywords.mjs`, `scripts/test-login.mjs`, and `scripts/test-login-debug.mjs` contain hardcoded admin credentials. These are one-off utility scripts and should not be committed after editing. They are not exposed to users or deployed.
-
-### Stripe Keys
-
-Run `./scripts/verify-production-ready.sh` before going live to confirm no test keys are hardcoded and all secrets are properly set. See [STRIPE_GO_LIVE.md](../STRIPE_GO_LIVE.md).

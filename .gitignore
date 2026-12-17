@@ -1,8 +1,6 @@
 # Dependencies
 /node_modules
-/functions/node_modules
 /workers/node_modules
-/functions/lib
 
 # Firebase
 firebase-debug.log

@@ -13,7 +13,6 @@ on:
       - 'tests/**'       # Playwright specs
       - 'scripts/**'     # node admin scripts, run locally
       - 'workers/**'     # Cloudflare Worker — deploys via wrangler
-      - 'functions/**'   # Firebase Cloud Functions — deploys via firebase
       - '.remember/**'
       - '.claude/**'
       - '.superpowers/**'
