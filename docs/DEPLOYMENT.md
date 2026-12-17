@@ -98,8 +98,8 @@ See [GITHUB_SETUP_GUIDE.md](../GITHUB_SETUP_GUIDE.md) for setup instructions.
 ## Firebase Cloud Functions (retired 2026-12-17)
 
 The site has no server-side code. The functions that ran Stripe checkout and the
-campaign emails were removed on 2026-12-17: every deployed one returned a Google 5xx
-page before running our code, and their Node 20 runtime was decommissioned on
+campaign emails were removed on 2026-12-17: the four we tried returned a Google 5xx
+page without reaching our code, and their Node 20 runtime was decommissioned on
 2026-10-30. Firebase Auth sends the verification email itself (`AuthContext.tsx`).
 
 - Last commit with the code, templates and setup guides: `00fdaba`.
