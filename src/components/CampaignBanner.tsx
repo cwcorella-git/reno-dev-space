@@ -15,6 +15,10 @@ import { DonateModal } from './DonateModal'
 
 const MEMBER_THRESHOLD = 5
 
+// Off since 2026-12-17: the createCheckoutSession Cloud Function returns 5xx, so
+// a donation cannot start. Set to true once the functions are redeployed.
+const DONATIONS_ENABLED: boolean = false
+
 export function CampaignBanner() {
   const [showDonateModal, setShowDonateModal] = useState(false)
   const [settings, setSettings] = useState<CampaignSettings | null>(null)
@@ -191,7 +195,7 @@ export function CampaignBanner() {
             </div>
 
             {/* Right: Donate button */}
-            {!isExpired && (
+            {DONATIONS_ENABLED && !isExpired && (
               <button
                 onClick={() => setShowDonateModal(true)}
                 className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-400 hover:to-purple-400 text-white text-xs sm:text-sm font-bold rounded-full transition-all hover:scale-105 shadow-lg shadow-purple-500/30 shrink-0"
